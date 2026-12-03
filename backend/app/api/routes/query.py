@@ -12,8 +12,15 @@ def query_documents(payload: QueryRequest, request: Request) -> QueryResponse:
     settings = request.app.state.settings
     try:
         matches = retrieve(request.app.state.collection, payload.question, settings.top_k)
-        answer = generate_answer(payload.question, matches, settings)
+        answer = generate_answer(
+            payload.question,
+            matches,
+            settings,
+            request.app.state.ollama_client,
+        )
+        request.app.state.ollama_status = "ready"
     except GenerationError as exc:
+        request.app.state.ollama_status = "unavailable"
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except Exception as exc:
         request.app.state.logger.exception("Query pipeline failed")

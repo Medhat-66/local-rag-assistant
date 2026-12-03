@@ -30,7 +30,7 @@ PDF / Markdown / text in data/raw_docs/
 - `backend/app/`: configuration, schemas, API route, retrieval/generation services, and logging.
 - `backend/data/vector_store/`: persisted Chroma store and pipeline configuration.
 - `frontend/`: Streamlit UI and isolated HTTP client.
-- The project is based on the requested repository reference: [Medhat-66/rag-assistant-app](https://github.com/Medhat-66/rag-assistant-app.git).
+- Assignment reference: [Medhat-66/rag-assistant-app](https://github.com/Medhat-66/rag-assistant-app.git). Published implementation: [Medhat-66/rag-assistant-project](https://github.com/Medhat-66/rag-assistant-project).
 
 The sample corpus contains three short references covering supervised learning and evaluation, neural-network architectures, and practical data science. If you start with an empty corpus, run `python scripts/ensure_sample_corpus.py`; it only creates samples when no supported documents are present. Large/private source files and generated vector database files are ignored by Git.
 
@@ -124,7 +124,7 @@ Copy the relevant `.env.example` to `.env` in `backend/` or `frontend/`. Never c
 
 ## API reference
 
-`GET /health` reports service and vector-store status plus indexed chunk count.
+`GET /health` reports service and vector-store status, indexed chunk count, and the Ollama/model readiness checked during API startup.
 
 `POST /query` accepts a non-blank question and returns the answer with source citations:
 
@@ -147,7 +147,7 @@ Blank questions return HTTP 422. Ollama connectivity/model errors return HTTP 50
 
 ## Evaluation summary (Phase 2.6)
 
-The notebook runs retrieval against ten realistic questions spanning classification/regression, metrics, leakage, regularization, optimization, backpropagation, CNNs, transformers, and time-series splitting. The resulting table includes `question`, `retrieved_source`, `answer`, `is_correct`, and `notes`. `is_correct` is deliberately set to `review` when Ollama returns an answer because semantic correctness and citation entailment require human review; it is `no` when generation is unavailable. Inspect `evaluation_results.csv` beside the selected vector-store directory's parent after running the notebook for observed results from your local Ollama model.
+The notebook runs retrieval against ten realistic questions spanning classification/regression, metrics, leakage, regularization, optimization, backpropagation, CNNs, transformers, and time-series splitting. The resulting table includes `question`, `retrieved_source`, `answer`, `is_correct`, and `notes`. `is_correct` is assessed by a second local Ollama judge against a reference answer and retrieved evidence (`yes`, `no`, or `review` if judging fails). This is a screening signal, so inspect cited evidence before reporting benchmark scores. Inspect `evaluation_results.csv` beside the selected vector-store directory's parent after running the notebook for observed results from your local Ollama model.
 
 Expected failure modes include boundary-split evidence, ambiguous wording, and near-duplicate passages crowding retrieval. The configured overlap preserves neighboring context, citations expose evidence, and the prompt requires abstention for missing facts. For a larger collection, review the ten questions, tune top-k/chunking, and consider metadata filters or reranking. This is a small demonstration corpus, not a measured benchmark.
 
