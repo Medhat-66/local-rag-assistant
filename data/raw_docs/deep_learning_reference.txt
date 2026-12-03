@@ -1,0 +1,7 @@
+DEEP LEARNING REFERENCE
+
+Neural networks contain layers of parameterized transformations. In a feed-forward network, activations pass from input through hidden layers to output. Backpropagation applies the chain rule to compute gradients of a loss with respect to parameters. An optimizer uses those gradients to update weights.
+
+Convolutional neural networks (CNNs) use local filters and shared weights, making them useful for spatial data such as images. Recurrent neural networks process sequences with a state passed across time steps. Transformers use self-attention to let tokens weigh relationships with other tokens; positional information is added because attention alone does not encode token order.
+
+Dropout randomly masks activations during training as a regularization technique. Batch normalization normalizes intermediate activations using batch statistics during training. A GPU can accelerate tensor operations, but memory limits and data transfer overhead still matter.

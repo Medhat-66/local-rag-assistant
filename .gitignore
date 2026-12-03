@@ -1,0 +1,17 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+*.log
+.pytest_cache/
+.streamlit/secrets.toml
+.ipynb_checkpoints/
+data/raw_docs/*
+!data/raw_docs/.gitkeep
+backend/data/vector_store/*
+!backend/data/vector_store/.gitkeep
+!backend/data/vector_store/pipeline_config.json
+*.pdf
+!data/raw_docs/*.md
+!data/raw_docs/*.txt
